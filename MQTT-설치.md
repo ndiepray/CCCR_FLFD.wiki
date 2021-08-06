@@ -1,3 +1,4 @@
+```
 1. MQTT install
 # subscriber
 vagrant@sub:~$ sudo apt install -y python-pip
@@ -23,3 +24,4 @@ vagrant@pub:~$ mosquitto_pub -h '192.168.56.11' -t 'test/temperature' -m '37.5'
 vagrant@sub:~$ python sub.py
 vagrant@pub:~$ python pub.py
 ---> message가 sub 터미널에 출력됨
+```
