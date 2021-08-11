@@ -73,4 +73,10 @@ end
 3. vagrant 명령어
 vagrant plugin install vagrant-hostmanager
 vagrant up
+
+상태: vagrant status
+생성&부팅: vagrant up
+ssh 접속: vagrant ssh
+종료: vagrant halt
+삭제: vagrant destroy
 ```
