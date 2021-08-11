@@ -1,6 +1,9 @@
 1) vagrant install
+
 https://www.vagrantup.com/downloadshttps://www.vagrantup.com/downloads
+
 우분투는 데비안 64bit 설치 후 
+
 sudo dpkg -i ~/Downloads/vagrant_2.2.16_x86_64.deb
 
 2) Vagrantfile 생성
