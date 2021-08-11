@@ -1,8 +1,10 @@
-```
-1. vagrant install
+1) vagrant install
 https://www.vagrantup.com/downloadshttps://www.vagrantup.com/downloads
+우분투는 데비안 64bit 설치 후 
+sudo dpkg -i ~/Downloads/vagrant_2.2.16_x86_64.deb
 
-2. Vagrantfile 생성
+2) Vagrantfile 생성
+```
 # -*- mode: ruby -*-
 # vi: set ft=ruby :
 
@@ -69,8 +71,8 @@ config.hostmanager.manage_guest = true
   apt install -y chrony
  SHELL
 end
-
-3. vagrant 명령어
+```
+3) vagrant 명령어 정리
 vagrant plugin install vagrant-hostmanager
 vagrant up
 
@@ -79,4 +81,3 @@ vagrant up
 ssh 접속: vagrant ssh
 종료: vagrant halt
 삭제: vagrant destroy
-```
