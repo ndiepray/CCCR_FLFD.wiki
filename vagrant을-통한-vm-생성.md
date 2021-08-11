@@ -13,7 +13,7 @@ Vagrant.configure("2") do |config|
   config.vm.provider "virtualbox" do |vb|
 	vb.name = "kube-control1"
 	vb.cpus = 2
-	vb.memory = 3000
+	vb.memory = 3072
   end
   config.vm.hostname = "kube-control1"
   config.vm.network "private_network", ip: "192.168.100.11"
@@ -25,7 +25,7 @@ Vagrant.configure("2") do |config|
   config.vm.provider "virtualbox" do |vb|
 	vb.name = "kube-node1"
 	vb.cpus = 2
-	vb.memory = 3500
+	vb.memory = 2048
   end
   config.vm.hostname = "kube-node1"
   config.vm.network "private_network", ip: "192.168.100.21"
@@ -37,7 +37,7 @@ Vagrant.configure("2") do |config|
   config.vm.provider "virtualbox" do |vb|
 	vb.name = "kube-node2"
 	vb.cpus = 2
-	vb.memory = 3500
+	vb.memory = 2048
   end
   config.vm.hostname = "kube-node2"
   config.vm.network "private_network", ip: "192.168.100.22"
@@ -49,7 +49,7 @@ Vagrant.configure("2") do |config|
   config.vm.provider "virtualbox" do |vb|
         vb.name = "kube-node3"
         vb.cpus = 2
-        vb.memory = 3500
+        vb.memory = 2048
   end
   config.vm.hostname = "kube-node3"
   config.vm.network "private_network", ip: "192.168.100.23"
