@@ -8,7 +8,7 @@ vagrant@sub:~$ sudo apt install -y mosquitto-clients
 # publisher
 vagrant@pub:~$ sudo apt install -y python-pip
 vagrant@sub:~$ pip install paho-mqtt
-vagrant@sub:~$ sudo apt install -y mosquitto
+vagrant@sub:~$ sudo snap install -y mosquitto
 
 2. 명령어로 message 전송
 # subscriber
