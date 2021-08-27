@@ -45,8 +45,8 @@ helm repo update
     - NodePort, LoadBalacner, Ingress 중에 하나로 구성 가능
 ```
 grafana:
-        service:
-          type: LoadBalancer
+  service:
+    type: LoadBalancer
 ```
 
 - 사용자화 파일을 이용해서 설치
@@ -72,7 +72,6 @@ kubectl get all -n monitor
 - https://grafana.com/grafana/dashboards 접속하여 원하는 대시보드의 ID 확인 -> 13770
 ![image](https://user-images.githubusercontent.com/86943561/131142582-b801fd74-6c2c-4b11-abfd-2a2c3e7cc613.png)
 - Grafana -> create -> import -> 13770 입력 후 load -> data source - prometheus 선택 후 import
-![image](https://user-images.githubusercontent.com/86943561/131143425-6f8b66d6-0b09-473f-bc50-ba15a1c1bae5.png)![image](https://user-images.githubusercontent.com/86943561/131143620-03dd5052-f780-4769-9f81-751d02e6d5ab.png)
 - 대시보드 확인
 ![image](https://user-images.githubusercontent.com/86943561/131144197-6d3aea2f-bfb8-4c62-b7b8-2e4d8556fbbb.png)
 
