@@ -10,7 +10,7 @@ sudo apt install -y python-influxdb
 # publisher
 sudo apt install -y python-pip
 pip install paho-mqtt
-sudo snap install -y mosquitto
+sudo snap install mosquitto
 
 2. 명령어로 message 전송
 # subscriber
