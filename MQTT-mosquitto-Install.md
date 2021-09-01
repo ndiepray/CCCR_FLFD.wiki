@@ -1,14 +1,14 @@
 ```
 1. MQTT install
 # subscriber
-sudo apt install -y python-pip
+sudo apt install -y python3-pip
 pip install paho-mqtt
 sudo apt install -y mosquitto
 sudo apt install -y mosquitto-clients
-sudo apt install -y python-influxdb
+sudo apt install -y python3-influxdb
 
 # publisher
-sudo apt install -y python-pip
+sudo apt install -y python3-pip
 pip install paho-mqtt
 sudo snap install mosquitto
 
