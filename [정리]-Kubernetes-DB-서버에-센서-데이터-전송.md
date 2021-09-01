@@ -28,37 +28,37 @@
         - pub.py 코드에 dht11.py 추가
         - InfluxDB Service의 LoadBalaner EXTERNAL IP를 확인하여 InfluxDB에 접속하기 위한 InfluxDBClient 부분의 IP 수정
         - 공유기가 할당한 Subscriber의 IP 확인 후 수정
-```
-# IP, Port
-client.connect('172.30.1.5', 1883)
-```
+        ```
+        # IP, Port
+        client.connect('172.30.1.5', 1883)
+        ```
         - temperature topic과 humidity topic으로 나눔 -> InfluxDB에서 온도 센서 데이터는 temperature 테이블에 저장, 습도 센서 데이터는 humidity 테이블에 저장
-```
-# Sensor data 값이 저장된 json 파일 생성 후 전송
-json_test1=json.dumps(dict1)
-json_test2=json.dumps(dict2)
-client.publish('temperature', json_test1, 1)
-client.publish('humidity', json_test2, 1)
-```
+        ```
+        # Sensor data 값이 저장된 json 파일 생성 후 전송
+        json_test1=json.dumps(dict1)
+        json_test2=json.dumps(dict2)
+        client.publish('temperature', json_test1, 1)
+        client.publish('humidity', json_test2, 1)
+        ```
         - 수정 후 코드 : https://github.com/ndiepray/CCCR_FLFD/blob/main/MQTT_3/pub.py
     - 기존 sub.py 수정
         - 기존 코드 : https://github.com/ndiepray/CCCR_FLFD/blob/main/MQTT_2/influxdb_sub.py
         - InfluxDB Service의 LoadBalaner EXTERNAL IP를 확인하여 InfluxDB에 접속하기 위한 InfluxDBClient 부분의 IP 수정
-![image](https://user-images.githubusercontent.com/86943561/131686766-4fdc3abd-af94-4672-b905-03c98e0713b1.png)
-```
-# IP, Port, ID, Password, Database Name
-dbclient = InfluxDBClient('192.168.100.200', 8086, 'root', 'root1234', 'sensordata')
-```
+        ![image](https://user-images.githubusercontent.com/86943561/131686766-4fdc3abd-af94-4672-b905-03c98e0713b1.png)
+        ```
+        # IP, Port, ID, Password, Database Name
+        dbclient = InfluxDBClient('192.168.100.200', 8086, 'root', 'root1234', 'sensordata')
+        ```
         - 공유기가 할당한 Subscriber의 IP 확인 후 수정
-```
-# IP, Port
-client.connect('172.30.1.5', 1883)
-```
+        ```
+        # IP, Port
+        client.connect('172.30.1.5', 1883)
+        ```
         - temperature topic과 humidity topic으로 나눔 -> InfluxDB에서 온도 센서 데이터는 temperature 테이블에 저장, 습도 센서 데이터는 humidity 테이블에 저장
-```
-client.subscribe('temperature', 1)
-client.subscribe('humidity', 1)
-```
+        ```
+        client.subscribe('temperature', 1)
+        client.subscribe('humidity', 1)
+        ```
         - 수정 후 코드 : https://github.com/ndiepray/CCCR_FLFD/blob/main/MQTT_3/sub.py
 
 - 데이터 전송
