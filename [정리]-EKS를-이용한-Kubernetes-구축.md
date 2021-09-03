@@ -96,9 +96,9 @@ $ eksctl create cluster \
   --with-oidc \
   --ssh-access \
   --ssh-public-key k8s-login-key \
-  --nodes 3 \ 
   --node-type t3.medium \
   --node-volume-size=30 \
+  --nodes 3 \
   --managed
 ```
 - Amazon EKS에서 OpenID Connect(OIDC) 호환 자격 증명 공급자를 Kubernetes 클러스터에 대한 사용자 인증 옵션으로 사용할 수 있다. 
@@ -124,4 +124,4 @@ $ source <(kubectl completion bash)
 $ echo "source <(kubectl completion bash)" >> ~/.bashrc
 
 ### EKS 삭제
-$ eksctl delete cluster --name k8s-demo
+$ eksctl delete cluster --name eks
