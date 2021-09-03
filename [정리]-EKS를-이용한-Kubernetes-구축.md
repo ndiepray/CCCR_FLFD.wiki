@@ -91,7 +91,7 @@ $ aws sts get-caller-identity
 - eksctl 명령을 실행해서 Amazon EKS 클러스터를 생성한다.  
 ```
 $ eksctl create cluster \
-  --name eks \
+  --name k8s-eks \
   --region ap-northeast-2 \
   --with-oidc \
   --ssh-access \
@@ -124,4 +124,4 @@ $ source <(kubectl completion bash)
 $ echo "source <(kubectl completion bash)" >> ~/.bashrc
 
 ### EKS 삭제
-$ eksctl delete cluster --name eks
+$ eksctl delete cluster --name k8s-eks
