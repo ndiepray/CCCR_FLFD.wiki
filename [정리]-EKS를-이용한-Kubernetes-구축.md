@@ -95,7 +95,7 @@ $ eksctl create cluster \
   --region ap-northeast-2 \
   --with-oidc \
   --ssh-access \
-  --ssh-public-key aws-login-key \
+  --ssh-public-key k8s-login-key \
   --nodes 3 \ 
   --node-type t3.medium \
   --node-volume-size=30 \
