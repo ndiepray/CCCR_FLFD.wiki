@@ -16,7 +16,7 @@
 - aws: EKS 관리 시스템에 AWS CLI 관리 툴 aws 설치
 - 참고: https://docs.aws.amazon.com/ko_kr/cli/latest/userguide/install-cliv2-linux.html
 ```
-sudo apt-get install -y unzip
+$ sudo apt-get install -y unzip
 # awscliv2.zip download
 $ curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
 $ unzip awscliv2.zip
