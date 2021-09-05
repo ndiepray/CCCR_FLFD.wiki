@@ -1,5 +1,5 @@
 ### 쿠버네티스 클러스터 구성도
-![image](https://user-images.githubusercontent.com/86943561/129004556-703588b5-ae98-4bb7-93f5-02bc49ce1143.png)
+![image](https://user-images.githubusercontent.com/86943561/131343093-a9fd4bcf-f5e6-45fb-935d-97cb34782961.png)
 control plane은 worker node들을 관리하는 주체로써 클러스터에 관한 전반적인 결정을 하며 이벤트를 감지하고 반응하는 역할을 하며 
 API server, scheduler, controller manager, etcd로 구성
 - API server는 REST API 요청을 처리하고 쿠버네티스 클러스터를 구성하는 각 컴포넌트와 통신을 담당
