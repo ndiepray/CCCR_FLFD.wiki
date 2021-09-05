@@ -35,17 +35,6 @@ $ kubectl config unset users.foo
 ![config](https://user-images.githubusercontent.com/86943561/132134141-063a0011-9666-4e7b-8009-7da741cb7f02.png)
 
 **kubernetes cluster kubeconfig 파일 변경 전**
-- 컨텍스트 리스트 출력
-```
-$ kubectl config get-contexts
-CURRENT   NAME                            CLUSTER       AUTHINFO           NAMESPACE
-          kubernetes-admin@kubernetes     kunernetes    kubernetes-admin 
-```
-- 현재 컨텍스트 출력
-```
-$ kubectl config current-context
-kubernetes-admin@kubernetes
-```
 - ~/.kube/config 파일 확인
 ```
 apiVersion: v1
@@ -67,19 +56,20 @@ users:
   user:
     client-certificate-data: ...(apiserver.crt)
     client-key-data: ...(apiserver.key)
-   ```
-**kubernetes cluster kubeconfig 파일 변경 후**
+```
 - 컨텍스트 리스트 출력
 ```
 $ kubectl config get-contexts
-CURRENT   NAME   CLUSTER    AUTHINFO         NAMESPACE
-          k8s    k8s-vbox   k8s-vbox-admin   
+CURRENT   NAME                            CLUSTER       AUTHINFO           NAMESPACE
+          kubernetes-admin@kubernetes     kunernetes    kubernetes-admin 
 ```
 - 현재 컨텍스트 출력
 ```
 $ kubectl config current-context
-k8x
+kubernetes-admin@kubernetes
 ```
+
+**kubernetes cluster kubeconfig 파일 변경 후**
 - ~/.kube/config 파일 확인
 ```
 apiVersion: v1
@@ -100,6 +90,18 @@ users:
   user:
     client-certificate-data: ...(apiserver.crt)
     client-key-data: ...(apiserver.key)
+```
+
+- 컨텍스트 리스트 출력
+```
+$ kubectl config get-contexts
+CURRENT   NAME   CLUSTER    AUTHINFO         NAMESPACE
+          k8s    k8s-vbox   k8s-vbox-admin   
+```
+- 현재 컨텍스트 출력
+```
+$ kubectl config current-context
+k8x
 ```
 
 **eks cluster kubeconfig 파일 변경 전**
