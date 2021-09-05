@@ -1,66 +1,58 @@
 ### Amazon Elastic Kubernetes Service)
 - 참고: https://aws.amazon.com/ko/eks/?whats-new-cards.sort-by=item.additionalFields.postDateTime&whats-new-cards.sort-order=desc&eks-blogs.sort-by=item.additionalFields.createdDate&eks-blogs.sort-order=desc
-- Amazon EKS : AWS 클라우드 또는 온프레미스에서 Kubernetes 애플리케이션을 시작, 실행 및 조정할 수 있는 유연성을 제공
+- Amazon EKS : AWS 클라우드에서 Kubernetes 애플리케이션을 시작, 실행 및 조정할 수 있는 유연성을 제공
 - EKS가 Control Plane 역할을 하고 EC2가 Worker node 역할을 함
 
 ### EKS 구축 - EKS 관리 시스템 구축
-1. EC2 instance 생성
+1) EC2 instance 생성
 - AWS EC2 instance를 생성해서 kubernetes manager system으로 사용
-2. Elastic IP 주소 할당
+2) Elastic IP 주소 할당
 - EIP를 EC2 instance와 연결하여 EC2 instance를 종료하여도 IP가 변경되지 않고 유지
-3. EC2 instance 접속
+3) EC2 instance 접속
 - EC2 instance 생성 시 발급 받은 key를 통해 EC2 instance에 SSH 원격 접속
 ----------------------------------------------------------------------------
 **### Ubuntu 환경은 여기서 부터 진행 ###**
+### EKS 구성도
+![image](https://user-images.githubusercontent.com/86943561/132132467-9dea2546-b5c4-4d59-8c08-607566fee753.png)
 
 ### EKS 구축 - 툴 설치
-1. aws 설치
+1) aws 설치
 - aws: EKS 관리 시스템에 AWS CLI 관리 툴 aws 설치
 - 참고: https://docs.aws.amazon.com/ko_kr/cli/latest/userguide/install-cliv2-linux.html
 ```
-$ sudo apt-get install -y unzip
-# awscliv2.zip download
+$ sudo apt-get install -y unzip    # awscliv2.zip download
 $ curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
 $ unzip awscliv2.zip
-
-# 압축이 풀린 파일들을 실행하여 aws 설치
-$ sudo ./aws/install
+$ sudo ./aws/install    # 압축이 풀린 파일들을 실행하여 aws 설치
 You can now run: /usr/local/bin/aws --version
-$ /usr/local/bin/aws --version
+$ /usr/local/bin/aws --version    # verison check
 aws-cli/2.2.35 Python/3.8.8 Linux/5.4.0-1045-aws exe/x86_64.ubuntu.20 prompt/off
 ```
  
-2. eksctl 설치
+2) eksctl 설치
 - eksctl: EKS 관리 시스템에 EKS 설치 및 운영 툴 eksctl 설치
 - 참고: https://docs.aws.amazon.com/ko_kr/eks/latest/userguide/eksctl.html
 ```
-# eksctl download
 $ curl --silent --location "https://github.com/weaveworks/eksctl/releases/latest/download/eksctl_$(uname -s)_amd64.tar.gz" | tar xz -C /tmp
 $ sudo mv /tmp/eksctl /usr/local/bin
-$ eksctl version
-0.64.0
+$ eksctl version    # verison check
 ```
 
-3. kubectl 설치
+3) kubectl 설치
 - kubectl: EKS 관리 시스템에 k8s 관리해주는 툴 kubectl 설치
 - 참고: https://docs.aws.amazon.com/ko_kr/eks/latest/userguide/install-kubectl.html
 ```
-#kubectl download
-$ curl -o kubectl https://amazon-eks.s3.us-west-2.amazonaws.com/1.19.6/2021-01-05/bin/linux/amd64/kubectl
+$ curl -o kubectl https://amazon-eks.s3.us-west-2.amazonaws.com/1.19.6/2021-01-05/bin/linux/amd64/kubectl    #kubectl download
 $ chmod +x ./kubectl
-
-# kubectl이 사용 할 수 있는 configuration 파일이 들어 간 디렉토리 생성 및 PATH 추가
-$ mkdir -p $HOME/bin && cp ./kubectl $HOME/bin/kubectl && export PATH=$PATH:$HOME/bin
-
-# 항상 인식 할 수 있도록 bashrc에 PASH 등록
-$ echo 'export PATH=$PATH:$HOME/bin' >> ~/.bashrc
-$ kubectl version --short --client
+$ mkdir -p $HOME/bin && cp ./kubectl $HOME/bin/kubectl && export PATH=$PATH:$HOME/bin    # kubectl이 사용 할 수 있는 configuration 파일이 들어 간 디렉토리 생성 및 PATH 추가
+$ echo 'export PATH=$PATH:$HOME/bin' >> ~/.bashrc    # 항상 인식 할 수 있도록 bashrc에 PASH 등록
+$ kubectl version --short --client    # version check
 Client Version: v1.19.6-eks-49a6c0
 ```
 
 ### EKS 구축 - AWS IAM 생성
 - 링크: aws.amazon.com - root 로그인후 IAM 생성
-- 사용자이름(User name*) : eks-manager-user
+- 사용자 이름(User name*) : eks-manager-user
 - 프로그래밍 방식(Programmatic access) 선택
   - 프로그래밍 방식: AWS API, CLI, SDK 및 기타 개발 도구에 대해 액세스 키 ID 및 비밀 액세스 키를 활성화
 - 기존 정책(Attach existing policies directly) : administrator
@@ -89,7 +81,7 @@ $ aws sts get-caller-identity
 ### EKS 구축 - EKS 구성
 - 참고: https://docs.aws.amazon.com/ko_kr/eks/latest/userguide/getting-started-eksctl.html
 - 요금: EKS 요금 시간 당 0.01USD  + t3.medium 시간 당 0.416 *2 USD
-- [Managed nodes – Linux] 탭 선택후 사용설명확인
+- [Managed nodes – Linux] 탭 선택 후 사용 설명 확인
 - eksctl 명령을 실행해서 Amazon EKS 클러스터를 생성한다.  
 ```
 $ eksctl create cluster \
@@ -109,21 +101,21 @@ $ eksctl create cluster \
 - nodes: autoscaling을 통해서 instance를 종료해도 설정 된 개수 만큼 다시 instance가 만들어짐
 
 ### EKS 구축 확인
-- AWS에서 CloudFormation 검색 후 확인
 - AWS에서 EC2 Instance 확인
+![생성 된 ec2 확인](https://user-images.githubusercontent.com/86943561/132132755-35af10d9-1c87-4913-9dd0-ac70fcc3956a.png)
+
 - AWS에서 EKS Cluster 확인
+![생성 된 eks cluster 확인](https://user-images.githubusercontent.com/86943561/132132789-2ef92cf4-bde1-4fb6-b6b2-f381c7e1f933.png)
+
 - kubectl 명령으로 설치 결과 확인
-```
-$ kubectl get nodes
-NAME                                                STATUS   ROLES    AGE   VERSION
-ip-192-168-0-214.ap-southeast-2.compute.internal    Ready    <none>   11m   v1.20.7-eks-135321
-ip-192-168-62-223.ap-southeast-2.compute.internal   Ready    <none>   11m   v1.20.7-eks-135321
-ip-192-168-74-189.ap-southeast-2.compute.internal   Ready    <none>   11m   v1.20.7-eks-135321
-```
+![생성 된 node 확인](https://user-images.githubusercontent.com/86943561/132132781-c0b6b64c-3262-4f73-a2bb-c9b583106841.png)
+
 - CLI 명령어 완성기능 추가
 ```
 $ source <(kubectl completion bash)
 $ echo "source <(kubectl completion bash)" >> ~/.bashrc
 
 ### EKS 삭제
+```
 $ eksctl delete cluster --name k8s-eks
+```
