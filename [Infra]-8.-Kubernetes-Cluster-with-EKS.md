@@ -114,7 +114,7 @@ $ eksctl create cluster \
 ```
 $ source <(kubectl completion bash)
 $ echo "source <(kubectl completion bash)" >> ~/.bashrc
-
+```
 ### EKS 삭제
 ```
 $ eksctl delete cluster --name k8s-eks
