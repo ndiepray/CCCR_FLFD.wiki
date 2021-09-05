@@ -5,28 +5,46 @@
 - kubernetes를 여러 환경에 설치하더라도 해당 cluster name과 user name이 동일하지 않게 구분 지어 config 내용을 추가해 주면 context를 바꾸면서 kubectl 에서 각각의 cluster에 접속 할 수 있게 된다.
 
 ## kubectl config 명령어
-```
 - 병합된 kubeconfig 설정을 표시
-# kubectl config view
+```
+$ kubectl config view
+```
 ![image](https://user-images.githubusercontent.com/86943561/132137569-1a973288-75d1-4d3a-bce6-6ac57a1b96ef.png)
 
 - 사용자 리스트 조회
+```
 $ kubectl config view -o jsonpath='{.users[*].name}'
+k8s-eks-admin k8s-vbox-admin
+```
 
 - 컨텍스트 리스트 출력
+```
 $ kubectl config get-contexts
+CURRENT   NAME   CLUSTER    AUTHINFO         NAMESPACE
+          eks    k8s-eks    k8s-eks-admin    
+          k8s    k8s-vbox   k8s-vbox-admin   
+```
 
 - 현재 컨텍스트 출력
+```
 $ kubectl config current-context
+k8s
+```
 
 - eks를 기본 컨텍스트로 설정
+```
 $ kubectl config use-context eks
+Switched to context "eks".
+```
 
 - 특정 사용자와 네임스페이스를 사용하는 컨텍스트 설정
+```
 $ kubectl config set-context eks --user=cluster-admin --namespace=foo \
   && kubectl config use-context eks
+```
 
 - foo 사용자 삭제
+```
 $ kubectl config unset users.foo
 ```
 
