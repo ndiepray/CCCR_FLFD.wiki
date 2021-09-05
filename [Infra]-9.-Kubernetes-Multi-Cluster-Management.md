@@ -21,7 +21,7 @@ k8s-eks-admin k8s-vbox-admin
 ```
 $ kubectl config get-contexts
 CURRENT   NAME   CLUSTER    AUTHINFO         NAMESPACE
-          eks    k8s-eks    k8s-eks-admin    
+*         eks    k8s-eks    k8s-eks-admin    
           k8s    k8s-vbox   k8s-vbox-admin   
 ```
 
@@ -52,3 +52,72 @@ $ kubectl config unset users.foo
 - 한 쪽 cluster의 config 파일에 또 다른 cluster의 config 내용을 병합
    - clusters, contexts, users 영역의 내용 병합
 - vbox의 k8s cluster control plane에서 eks cluster를 생성하게 되면 자동으로 생성되는 cluster의 config 내용을 병합한다. 
+- kubeconfig merge 전
+```
+apiVersion: v1
+clusters:
+- cluster:
+    certificate-authority-data: DATA+OMITTED
+    server: https://192.168.100.11:6443
+  name: kubernetes
+contexts:
+- context:
+    cluster: kubernetes
+    user: kubernetes-admin
+  name: kubernetes-admin@kubernetes
+current-context: kubernetes-admin@kubernetes
+kind: Config
+preferences: {}
+users:
+- name: kubernetes-admin
+  user:
+    client-certificate-data: REDACTED
+    client-key-data: REDACTED
+```
+
+- kubeconfig merge 후
+```
+apiVersion: v1
+clusters:
+- cluster:
+    certificate-authority-data: DATA+OMITTED
+  name: k8s-eks
+- cluster:
+    certificate-authority-data: DATA+OMITTED
+    server: https://192.168.100.11:6443
+  name: k8s-vbox
+contexts:
+- context:
+    cluster: k8s-eks
+    user: k8s-eks-admin
+  name: eks
+- context:
+    cluster: k8s-vbox
+    user: k8s-vbox-admin
+  name: k8s
+current-context: eks
+kind: Config
+preferences: {}
+users:
+- name: k8s-eks-admin
+  user:
+    exec:
+      apiVersion: client.authentication.k8s.io/v1alpha1
+      args:
+      - eks
+      - get-token
+      - --cluster-name
+      - k8s-eks
+      - --region
+      - ap-northeast-3
+      command: aws
+      env:
+      - name: AWS_STS_REGIONAL_ENDPOINTS
+        value: regional
+      interactiveMode: IfAvailable
+      provideClusterInfo: false
+- name: k8s-vbox-admin
+  user:
+    client-certificate-data: REDACTED
+    client-key-data: REDACTED
+```
