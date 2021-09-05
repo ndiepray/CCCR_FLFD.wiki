@@ -8,6 +8,7 @@
 ```
 - 병합된 kubeconfig 설정을 표시
 # kubectl config view
+![image](https://user-images.githubusercontent.com/86943561/132137569-1a973288-75d1-4d3a-bce6-6ac57a1b96ef.png)
 
 - 사용자 리스트 조회
 $ kubectl config view -o jsonpath='{.users[*].name}'
@@ -40,7 +41,7 @@ $ kubectl config unset users.foo
 apiVersion: v1
 clusters:
 - cluster:
-    certificate-authority-data: ...(ca.crt)
+    certificate-authority-data: DATA+OMITTED
     server: https://192.168.100.11:6443
   name: kubernetes
 contexts:
@@ -54,8 +55,8 @@ preferences: {}
 users:
 - name: kubernetes-admin
   user:
-    client-certificate-data: ...(apiserver.crt)
-    client-key-data: ...(apiserver.key)
+    client-certificate-data: REDACTED
+    client-key-data: REDACTED
 ```
 - 컨텍스트 리스트 출력
 ```
