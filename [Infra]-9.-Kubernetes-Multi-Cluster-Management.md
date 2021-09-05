@@ -136,7 +136,7 @@ $ kubectl config current-context
 ```
 
 
-## cluster config merge
+## kubeconfig merge
 - 한 쪽 cluster의 config 파일에 또 다른 cluster의 config 내용을 병합
    - clusters, contexts, users 영역의 내용 병합
 
