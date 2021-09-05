@@ -24,8 +24,6 @@ users:
     client-certificate-data: ...(apiserver.crt)
     client-key-data: ...(apiserver.key)
 ```
-- kub
-
 - 변경 시 다음과 같이 변경
 
 ![config](https://user-images.githubusercontent.com/86943561/132134141-063a0011-9666-4e7b-8009-7da741cb7f02.png)
