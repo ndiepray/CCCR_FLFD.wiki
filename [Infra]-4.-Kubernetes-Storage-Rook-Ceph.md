@@ -6,9 +6,9 @@
 => 따라서, Kubernetes에서는 공유나 확장에 특화되어 있는 Ceph를 이용 
 
 **Ceph 스토리지 유형 : Block, Object, File**
-Block Stroage: 단일 Pod에 storage 제공합니다.
-Object Storage: 애플리케이션이 Kubernetes Cluster 내부 또는 외부에서 액세스 할 수 있는 데이터를 IO 할 수 있고, S3 API를 스토리지 클러스터에 노출을 제공
-Shared Storage: 여러 Pod에서 공유할 수 있는 파일 시스템 기반 스토리지
+- Block Stroage: 단일 Pod에 storage 제공합니다.
+- Object Storage: 애플리케이션이 Kubernetes Cluster 내부 또는 외부에서 액세스 할 수 있는 데이터를 IO 할 수 있고, S3 API를 스토리지 클러스터에 노출을 제공
+- Shared Storage: 여러 Pod에서 공유할 수 있는 파일 시스템 기반 스토리지
 
 => Shared Storage 이용
 
