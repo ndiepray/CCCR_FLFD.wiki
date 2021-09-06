@@ -13,7 +13,7 @@
 ----------------------------------------------------------------------------
 **### Ubuntu 환경은 여기서 부터 진행 ###**
 ### EKS 구성도
-![image](https://user-images.githubusercontent.com/86943561/132132467-9dea2546-b5c4-4d59-8c08-607566fee753.png)
+![image](https://user-images.githubusercontent.com/86943561/132243196-0b69afef-4110-467c-a25a-86b000cd3a71.png)
 
 ### EKS 구축 - 툴 설치
 1) aws 설치
