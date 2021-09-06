@@ -91,7 +91,7 @@ $ eksctl create cluster \
   --ssh-access \
   --ssh-public-key k8s-login-key \
   --node-type t3.medium \
-  --node-volume-size=100 \
+  --node-volume-size=30 \
   --nodes 3 \
   --managed
 ```
@@ -103,11 +103,12 @@ $ eksctl create cluster \
 ### EKS 구축 확인
 - AWS에서 EC2 Instance 확인
    - node : 3개
-   - cpu core : node 당 2개
-   - memory : node 당 4GB
+   - cpu : 노드 당 2 cores
+   - memory : 노드 당 4GB
    - OS : Amazon Linux 2
    - disk : 100GB
-![생성 된 ec2 확인](https://user-images.githubusercontent.com/86943561/132132755-35af10d9-1c87-4913-9dd0-ac70fcc3956a.png)
+      - persist disk: 영구 디스크는 데스크톱이나 서버의 물리적 디스크처럼 인스턴스가 액세스할 수 있는 내구성 있는 네트워크 저장 장치
+![image](https://user-images.githubusercontent.com/86943561/132233272-0e896bc6-31a1-4312-a9e5-4333cd34a31e.png)
 
 - AWS에서 EKS Cluster 확인
 ![생성 된 eks cluster 확인](https://user-images.githubusercontent.com/86943561/132132789-2ef92cf4-bde1-4fb6-b6b2-f381c7e1f933.png)
