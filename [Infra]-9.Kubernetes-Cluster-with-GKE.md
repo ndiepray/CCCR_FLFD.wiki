@@ -3,6 +3,7 @@
 ### 구성도
 
 ### GKE 설치 - 기본 설정 확인
+[GCP cloud shell 사용]
 - 계정 확인
 ```
 $ gcloud auth list
