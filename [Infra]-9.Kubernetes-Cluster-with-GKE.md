@@ -48,6 +48,13 @@ $ gcloud container clusters create k8s-gke
 ```
 ![image](https://user-images.githubusercontent.com/86943561/132213818-93a2458e-5dd6-4af4-aa3c-90d287133a6c.png)
 
+- 클러스터 사용자 인증
+   - kubeconfig에 새 context 정보가 등록
+   - gcloud container clusters get-credentials {cluster-name}
+```
+gcloud container clusters get-crdentials k8s-gke
+```
+
 - 생성 된 Instance 정보
    - node 3개
    - cpu core : node 당 2개
