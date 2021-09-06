@@ -42,16 +42,22 @@ Your active configuration is: [cloudshell-23217]
 ```
 
 ### GKE 설치 - Container Cluster 생성
+- GKE Cluster 설치
+   - default : node 3개
 ```
 $ gcloud container clusters create k8s-gke
 ```
 ![image](https://user-images.githubusercontent.com/86943561/132213818-93a2458e-5dd6-4af4-aa3c-90d287133a6c.png)
 
+- 생성 된 Instance 정보
+   - cpu 2core, memory 4GB 
+![image](https://user-images.githubusercontent.com/86943561/132228591-c95b02b1-7ae1-41ec-b133-1ef8fafb0ae7.png)
+
 
 ### GKE - 리소스 확인
 - GKE cluster 확인
 ```
-gclud container clusters list
+gcloud container clusters list
 ```
 ![image](https://user-images.githubusercontent.com/86943561/132215052-87d2c3c9-83d3-43b4-a9b9-fd3651379ebf.png)\
 
