@@ -125,11 +125,18 @@ $ eksctl create cluster \
 
 ![image](https://user-images.githubusercontent.com/86943561/132240290-428625f7-acb9-4be8-b4cf-e087c254ecb1.png)
 
-- CLI 명령어 완성기능 추가
+
+### EKS - 애플리케이션 배포
+- deployment 및 service 배포 후 확인
 ```
-$ source <(kubectl completion bash)
-$ echo "source <(kubectl completion bash)" >> ~/.bashrc
+kubectl create deployment hello --image=gcr.io/google-samples/hello-app:1.0
+kubectl expose deployment hello --type=LoadBalancer --port 8080
 ```
+- local k8s와 달리 metallb 없이도 loadbalancer 타입으로 external-ip가 할당 됨
+   - gke와는 달리 external-ip가 ip 주소가 아닌 dns 형식으로 할당
+![image](https://user-images.githubusercontent.com/86943561/132241010-6d9856c2-3d9a-42dd-9ac4-8c5ae0d93253.png)
+
+
 ### EKS 삭제
 ```
 $ eksctl delete cluster --name k8s-eks
