@@ -43,14 +43,14 @@ Your active configuration is: [cloudshell-23217]
 
 ### GKE 설치 - Container Cluster 생성
 - GKE Cluster 설치
-   - default : node 3개
+   - default : node 3개, cpu core 2개, memory 4GB, OS: Container-Optimized OS from Google
 ```
 $ gcloud container clusters create k8s-gke
 ```
 ![image](https://user-images.githubusercontent.com/86943561/132213818-93a2458e-5dd6-4af4-aa3c-90d287133a6c.png)
 
 - 생성 된 Instance 정보
-   - cpu 2core, memory 4GB 
+   - cpu core 2개, memory 4GB 
 ![image](https://user-images.githubusercontent.com/86943561/132228591-c95b02b1-7ae1-41ec-b133-1ef8fafb0ae7.png)
 
 
