@@ -1,6 +1,11 @@
 ### GKE
-
-### 구성도
+- Google Kubernetes Engine : GKE는 Google 인프라를 사용하여 컨테이너화 된 애플리케이션을 배포, 관리 및 확장하기 위한 관리형 환경을 제공
+- zonal cluster vs regional cluster
+   - zonal cluster : control plane이 하나로 존재하는 형태
+   - regional cluster : control plane이 여러 개로 존재하는 형태 -> control plane에 대한 고가용성을 달성 할 수 있음
+- 구성도
+   - https://cloud.google.com/kubernetes-engine/docs/concepts/cluster-architecture?hl=ko
+![image](https://user-images.githubusercontent.com/86943561/132246954-3ed0d4be-b0e9-4ada-9225-3de158cbfeb7.png)
 
 ### GKE 설치 - 기본 설정 확인
 [GCP cloud shell 사용]
