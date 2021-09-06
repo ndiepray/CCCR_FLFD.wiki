@@ -7,7 +7,7 @@
 ```bash
 sudo apt-get update
 sudo apt-get install -y \
-    *apt-transport-https \*
+    apt-transport-https \
     ca-certificates \
     curl \
     gnupg \
@@ -223,7 +223,7 @@ openssl x509 -pubkey -in /etc/kubernetes/pki/ca.crt | openssl rsa -pubin -outfor
 kubeadm token create
 
 4) toke join
-kubeadm join **<Kubernetes API Server:PORT>** --token **<Token 값>** --discovery-token-ca-cert-hash sha256:**<Hash 값>**
+kubeadm join <Kubernetes API Server:PORT> --token <Token 값> --discovery-token-ca-cert-hash sha256:**<Hash 값>**
 
 // control plane에서 확인
 vagrant@kube-control1:~$ kubectl get nodes
