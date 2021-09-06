@@ -59,7 +59,7 @@ $ gcloud container clusters create k8s-gke
 ```
 gcloud container clusters list
 ```
-![image](https://user-images.githubusercontent.com/86943561/132215052-87d2c3c9-83d3-43b4-a9b9-fd3651379ebf.png)\
+![image](https://user-images.githubusercontent.com/86943561/132215052-87d2c3c9-83d3-43b4-a9b9-fd3651379ebf.png)
 
 - 생성 된 node 및 namespace 확인
 ```
