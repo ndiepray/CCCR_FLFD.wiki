@@ -113,8 +113,17 @@ $ eksctl create cluster \
 - AWS에서 EKS Cluster 확인
 ![생성 된 eks cluster 확인](https://user-images.githubusercontent.com/86943561/132132789-2ef92cf4-bde1-4fb6-b6b2-f381c7e1f933.png)
 
-- kubectl 명령으로 설치 결과 확인
-![생성 된 node 확인](https://user-images.githubusercontent.com/86943561/132132781-c0b6b64c-3262-4f73-a2bb-c9b583106841.png)
+- eks cluster 확인
+
+![image](https://user-images.githubusercontent.com/86943561/132240205-fa194e28-b1e5-44b5-b4b2-72383e522146.png)
+
+- namespace, node 정보 확인
+
+![image](https://user-images.githubusercontent.com/86943561/132240172-bcdb448a-451c-4a4f-94ee-4a2db5c0ddf8.png)
+
+- 모든 namespace의 pod 확인
+
+![image](https://user-images.githubusercontent.com/86943561/132240290-428625f7-acb9-4be8-b4cf-e087c254ecb1.png)
 
 - CLI 명령어 완성기능 추가
 ```
