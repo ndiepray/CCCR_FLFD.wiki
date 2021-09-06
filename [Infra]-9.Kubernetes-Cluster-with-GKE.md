@@ -80,7 +80,6 @@ kubectl get ns
 ![image](https://user-images.githubusercontent.com/86943561/132213847-5d380e2a-1913-4b9e-be6a-6becf43197bd.png)
 
 - 노드 정보 자세히 보기
-   - 
 ```
 kubectl get nodes -o wide
 ```
