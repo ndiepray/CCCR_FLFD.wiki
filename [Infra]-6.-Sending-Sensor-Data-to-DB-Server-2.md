@@ -3,6 +3,8 @@
     - 데이터 전송을 위해 Kubernetes Cluster에 공유기를 통한 Public Network 설정이 필요 (Bridge Network)
     - 공유기에 장애가 발생해도 Kubernetes Clutser를 유지하기 위해 Private Network 설정이 필요 (Host-Only Network) 
 ![image](https://user-images.githubusercontent.com/86943561/131571813-e9289071-ca62-4134-9e17-c15011b522b6.png)
+- 구성도 수정
+![image](https://user-images.githubusercontent.com/86943561/132202599-ed983242-99e0-4bc0-ad46-f718930a210d.png)
 
 ### 네트워크 설정
 - 기존 VM 네트워크 설정
@@ -10,9 +12,10 @@
     - Adapter 2 : Host-Only
 - 변경 된 VM 네트워크 설정
     - Adapter 1 : NAT (내부 네트워크를 구축하여 VM 간 통신)
-    - Adapter 2 : Bridge (Host로부터 IP 할당을 받아서 Host를 통해 외부 네트워크와 통신)
+    - Adapter 2 : Bridged (Host로부터 IP 할당을 받아서 Host를 통해 외부 네트워크와 통신)
     - Adapter 3 : Host-Only (공유기로부터 IP를 할당 받아서 공유기를 통해 외부 네트워크와 통신)
 ![image](https://user-images.githubusercontent.com/86943561/131669197-ab990e51-77d2-4c11-bbcd-ddb5cf629fcd.png)
+- 2차 변경 : V-raptor 환경에서는 Bridged Network만 사용
 
 - 기존 VM 네트워크에 Adapter를 추가하였는데 ip 할당이 되지 않는 문제가 있어서 Vagrantfile 수정 후 재배포 하였습니다.
     - http://112.217.198.156:9000/CCCR-EDU/2021-FLFD/issue/10
