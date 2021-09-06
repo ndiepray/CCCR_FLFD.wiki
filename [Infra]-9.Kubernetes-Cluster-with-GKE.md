@@ -43,16 +43,20 @@ Your active configuration is: [cloudshell-23217]
 
 ### GKE 설치 - Container Cluster 생성
 - GKE Cluster 설치
-   - default : node 3개, cpu core 2개, memory 4GB, OS: Container-Optimized OS from Google
 ```
 $ gcloud container clusters create k8s-gke
 ```
 ![image](https://user-images.githubusercontent.com/86943561/132213818-93a2458e-5dd6-4af4-aa3c-90d287133a6c.png)
 
 - 생성 된 Instance 정보
-   - cpu core 2개, memory 4GB 
+   - node 3개
+   - cpu core : node 당 2개
+   - memory : node 당 4GB
+   - OS: Container-Optimized OS from Google
+      - Container-Optimized OS는 Docker 컨테이너를 실행하는 데 최적화된 Compute Engine VM용 운영체제 이미지
+   - disk: 100GB
+      - persist disk: 영구 디스크는 데스크톱이나 서버의 물리적 디스크처럼 인스턴스가 액세스할 수 있는 내구성 있는 네트워크 저장 장치 
 ![image](https://user-images.githubusercontent.com/86943561/132228591-c95b02b1-7ae1-41ec-b133-1ef8fafb0ae7.png)
-
 
 ### GKE - 리소스 확인
 - GKE cluster 확인
@@ -60,7 +64,6 @@ $ gcloud container clusters create k8s-gke
 gcloud container clusters list
 ```
 ![image](https://user-images.githubusercontent.com/86943561/132215052-87d2c3c9-83d3-43b4-a9b9-fd3651379ebf.png)
-
 - 생성 된 node 및 namespace 확인
 ```
 kubectl get nodes
@@ -69,7 +72,7 @@ kubectl get ns
 ![image](https://user-images.githubusercontent.com/86943561/132213847-5d380e2a-1913-4b9e-be6a-6becf43197bd.png)
 
 - 노드 정보 자세히 보기
-   - Container-Optimized OS는 Docker 컨테이너를 실행하는 데 최적화된 Compute Engine VM용 운영체제 이미지
+   - 
 ```
 kubectl get nodes -o wide
 ```
