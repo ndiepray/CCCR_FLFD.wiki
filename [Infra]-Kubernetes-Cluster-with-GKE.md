@@ -1,8 +1,8 @@
-### 정리 중
+### GKE
 
-https://brunch.co.kr/@topasvga/796
+### 구성도
 
-### GKE - 기본 설정 확인
+### GKE 설치 - 기본 설정 확인
 - 계정 확인
 ```
 $ gcloud auth list
@@ -20,7 +20,7 @@ project = quiet-rigging-325206
 
 - Zone 설정하기
 ```
-$ gcloud config set compute/zone asia-northeast3
+$ gcloud config set compute/zone asia-northeast3-a
 Updated property [compute/zone].
 ```
 
@@ -41,15 +41,46 @@ environment = devshell
 Your active configuration is: [cloudshell-23217]
 ```
 
-### GKE - Container Cluster 생성
+### GKE 설치 - Container Cluster 생성
 ```
 $ gcloud container clusters create k8s-gke
 ```
+![image](https://user-images.githubusercontent.com/86943561/132213818-93a2458e-5dd6-4af4-aa3c-90d287133a6c.png)
 
-- 클러스터 사용을 위해 사용자 인증 정보 얻기
-$ gcloud container clusters get-credentials k8s-gke
 
-### GKE - kubectl 설치
+### GKE - 리소스 확인
+- GKE cluster 확인
+```
+gclud container clusters list
+```
+![image](https://user-images.githubusercontent.com/86943561/132215052-87d2c3c9-83d3-43b4-a9b9-fd3651379ebf.png)\
 
-### GKE - 애플리케이션 배포 후 확인
+- 생성 된 node 및 namespace 확인
+```
+kubectl get nodes
+kubectl get ns
+```
+![image](https://user-images.githubusercontent.com/86943561/132213847-5d380e2a-1913-4b9e-be6a-6becf43197bd.png)
 
+- 노드 정보 자세히 보기
+   - Container-Optimized OS는 Docker 컨테이너를 실행하는 데 최적화된 Compute Engine VM용 운영체제 이미지
+```
+kubectl get nodes -o wide
+```
+![image](https://user-images.githubusercontent.com/86943561/132215235-91257212-f3c9-4b78-903e-043b6036c07c.png)
+
+### GKE - 애플리케이션 배포
+- deployment 생성 후 서비스 생성
+```
+kubectl create deployment hello --image=gcr.io/google-samples/hello-app:1.0
+kubectl expose deployment hello --type=LoadBalancer --port 8080
+```
+- 생성 된 리소스 및 서비스 확인
+   - local의 k8s와는 달리 metallb 없이도 load balancer의 external-ip가 할당됨
+![image](https://user-images.githubusercontent.com/86943561/132216845-940d4086-84b4-437a-aa5d-a68a27762e75.png)
+
+
+### GKE - Cluster 삭제
+```
+gcloud container clusters delete k8s-gke
+```
