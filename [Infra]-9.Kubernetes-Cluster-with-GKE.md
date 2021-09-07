@@ -50,15 +50,16 @@ Your active configuration is: [cloudshell-23217]
 ### GKE 설치 - Container Cluster 생성
 - GKE Cluster 설치
 ```
-$ gcloud container clusters create k8s-gke
+$ gcloud container clusters create k8s-gke 
 ```
 ![image](https://user-images.githubusercontent.com/86943561/132213818-93a2458e-5dd6-4af4-aa3c-90d287133a6c.png)
 
 - 클러스터 사용자 인증
    - kubeconfig에 새 context 정보가 등록
-   - gcloud container clusters get-credentials {cluster-name}
+   - gcloud container clusters get-credentials {cluster-name} --zone={zone-name} --project={project-name}
 ```
-gcloud container clusters get-crdentials k8s-gke
+gcloud container clusters get-crdentials k8s-gke --zone=asia-northeast3-a --project=quiet-rigging-325206
+
 ```
 
 - 생성 된 Instance 정보
