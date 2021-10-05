@@ -36,8 +36,14 @@ kubectl create -f components.yaml
 ```
 cd /usr/local/bin
 sudo wget https://github.com/derailed/k9s/releases/download/v0.24.15/k9s_Linux_x86_64.tar.gz
+tar -zxvf k9s_Linux_x86_64.tar.gz
 k9s
 ```
+```
+arm server에서는 
+sudo wget https://github.com/derailed/k9s/releases/download/v0.24.15/k9s_Linux_arm64.tar.gz
+```
+
 - k9s 설치 확인
 
 ![k9s 설치 확인](https://user-images.githubusercontent.com/86943561/132139327-cd2dbae9-c22e-4d78-adff-21755626e2f6.png)
