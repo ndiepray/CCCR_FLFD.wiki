@@ -24,6 +24,10 @@
     - Deployment, Service 생성
 
 ### Kubernetes Monitoring 구축
+0) Helm 클라이언트 설치
+```
+curl https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3 | bash
+```
 1) Prometheus Operator용 네임스페이스 생성
 ```
 kubectl create ns monitor
