@@ -42,7 +42,7 @@ kubectl create -f filesystem.yaml
 kubectl patch storageclasses.storage.k8s.io rook-ceph-block -p '{"metadata": {"annotations": {"storageclass.kubernetes.io/is-default-class": "true"}}}'
 ```
 
-**rook-ceph namespace - terminating 상태가 지속되는 에러**
+**rook-ceph 삭제 시 namespace가 terminating 상태로 지속되는 에러 해결**
 ```
 # 삭제되지 않은 리소스 확인
 k get ns rook-ceph -o yaml
