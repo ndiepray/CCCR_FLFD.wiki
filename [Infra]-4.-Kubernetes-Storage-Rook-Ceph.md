@@ -41,3 +41,11 @@ kubectl create -f filesystem.yaml
 ```
 kubectl patch storageclasses.storage.k8s.io rook-ceph-block -p '{"metadata": {"annotations": {"storageclass.kubernetes.io/is-default-class": "true"}}}'
 ```
+
+**rook-ceph namespace - terminating 상태가 지속되는 에러**
+```
+# 삭제되지 않은 리소스 확인
+k get ns rook-ceph -o yaml
+# cephblockpool.ceph.rook.io 리소스 확인 - replicapool 강제 삭제
+kubectl -n rook-ceph patch cephblockpools.ceph.rook.io replicapool -p '{"metadata":{"finalizers": []}}' --type=merge
+```
